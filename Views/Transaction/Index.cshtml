@@ -1,0 +1,128 @@
+﻿@model PaginatedList<DeckMaster.Models.UserTransaction>
+@inject IConfiguration Configuration
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@{
+
+    var paypalClientId = Configuration["PayPal:ClientId"];
+    var currency = Configuration["PayPal:Currency"];
+}
+
+<form asp-action="Index" method="get"
+      style="display:inline-block;">
+    <div class="form-actions no-color">
+        <div class="form-group" style="display:inline-block;">
+            <span>Search by Transaction ID :</span>
+            <input type="text" name="searchString"
+                   value="@ViewBag.CurrentFilter" required />
+        </div>
+        <div class="form-group" style="display:inline-block;">
+            <input type="submit" value="Search"
+                   class="btn btn-primary" />
+        </div>
+        <a asp-action="Index">Back to Full List</a>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped products-table">
+    <thead class="thead-dark">
+        <tr>
+            <th scope="col" class="col-id">
+                @Html.ActionLink("User Email", "Index",
+                new { sortOrder = ViewBag.EmailSortParm })
+
+                @(ViewBag.EmailSortParm == "email_asc" ? "▼" :
+                                ViewBag.EmailSortParm == "email_desc" ? "▲" : "")
+            </th>
+
+            <th scope="col" class="col-description">
+                @Html.ActionLink("Transaction ID", "Index",
+                                new { sortOrder = ViewBag.TransIDSortParm })
+
+                @(ViewBag.TransIDSortParm == "transid_asc" ? "▼" :
+                                ViewBag.TransIDSortParm == "transid_desc" ? "▲" : "")
+            </th>
+
+            <th scope="col" class="col-price">
+                @Html.ActionLink("Amount", "Index",
+                                new { sortOrder = ViewBag.AmountSortParm })
+
+                @(ViewBag.AmountSortParm == "price_asc" ? "▼" :
+                                ViewBag.AmountSortParm == "price_desc" ? "▲" : "")
+            </th>
+            <th scope="col" class="col-price">
+                @Html.ActionLink("Payer Detail", "Index",
+                                new { sortOrder = ViewBag.PayerSortParm })
+
+                @(ViewBag.PayerSortParm == "payer_asc" ? "▼" :
+                                ViewBag.PayerSortParm == "payer_desc" ? "▲" : "")
+            </th>
+
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var payment in Model)
+            {
+                <tr>
+                    <td class="col-id">@payment.UserEmail</td>
+
+                    <td class="col-description">
+                        @payment.TansId
+                    </td>
+
+                    <td class="col-price">
+                        $@payment.Amount
+                    </td>
+                    <td class="col-price">
+                        @payment.PayerDetail
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3" class="text-center">
+                    No products available.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Pagination Controls -->
+    <div class="pagination-container">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(Model.HasPreviousPage() ? "" : "disabled")">
+                <a class="page-link" href="@Url.Action("Index",
+                    new {
+                        sortOrder   = ViewBag.CurrentSort,
+                        searchString = ViewBag.CurrentFilter,
+                        pageNumber  = Model.PageIndex - 1
+                    })">
+                    Previous
+                </a>
+            </li>
+
+            <li class="page-item @(Model.HasNextPage() ? "" : "disabled")">
+                <a class="page-link" href="@Url.Action("Index",
+                    new {
+                        sortOrder   = ViewBag.CurrentSort,
+                        searchString = ViewBag.CurrentFilter,
+                        pageNumber  = Model.PageIndex + 1
+                    })">
+                    Next
+                </a>
+            </li>
+        </ul>
+    </div>
+
+
+<!-- Link to external stylesheet -->
+<link rel="stylesheet" href="~/css/transaction.css" />

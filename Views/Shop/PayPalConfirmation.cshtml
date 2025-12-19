@@ -1,0 +1,14 @@
+﻿@model DeckMaster.Models.PayPalConfirmationModel
+
+@{
+    ViewData["Title"] = "Payment Confirmation";
+}
+
+<h2>Payment Confirmation</h2>
+
+<div>
+    <p>Thank you for your payment!</p>
+    <p><strong>Transaction ID:</strong> @Model.TransactionId</p>
+    <p><strong>Amount Paid:</strong> @Model.Amount</p>
+    <p><strong>Payer Name:</strong> @Model.PayerName</p>
+</div>

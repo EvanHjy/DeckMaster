@@ -1,0 +1,30 @@
+﻿@model IEnumerable<DeckMaster.ViewModels.RoleVM>
+
+    <table>
+        <thead>
+            <tr>
+                <td>Role Name</td>
+                <td>Delete</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <form method="post" asp-action="DeleteRole">
+                @Html.AntiForgeryToken()
+                    <td>
+                        <select name="roleName">
+                            <option value="">--Please Selec--</option>
+                            @foreach(var role in Model)
+                            {
+                                <option value="@role.roleName">@role.roleName</option>
+                            }
+                        </select>
+                    </td>
+                    <td>
+                        <button type="submit">Delete</button>
+                    </td>
+                </form>
+            </tr>
+        
+        </tbody>
+    </table>

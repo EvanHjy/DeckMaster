@@ -1,0 +1,91 @@
+﻿/* ================================
+   Products View Styling
+   ================================ */
+/* Header layout: centered title + button */
+.products-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+    .products-header h2 {
+        margin: 0;
+        font-size: 1.75rem;
+    }
+
+    .products-header .btn {
+        white-space: nowrap;
+    }
+
+/* Table container */
+.products-table {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+    /* Column widths and alignment */
+    .products-table .col-id {
+        width: 20%;
+        text-align: center;
+    }
+
+    .products-table .col-description {
+        width: 40%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .products-table .col-price {
+        width: 15%;
+        text-align: right;
+    }
+
+    /* Header cells */
+    .products-table thead th {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    /* Table body cells */
+    .products-table tbody td {
+        vertical-align: middle;
+    }
+
+    /* Empty state */
+    .products-table tbody tr td[colspan="3"] {
+        text-align: center;
+    }
+
+    /* (Later) when sorting is added */
+    .products-table th a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+        .products-table th a:hover {
+            text-decoration: underline;
+        }
+
+/* Pagination Styling */
+.pagination-container {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pagination .page-link {
+    color: #007bff;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #6c757d;
+    pointer-events: none;
+    background-color: #fff;
+    border-color: #dee2e6;
+}

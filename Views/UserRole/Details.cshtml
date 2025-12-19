@@ -1,0 +1,29 @@
+﻿@model IEnumerable<DeckMaster.ViewModels.UserRoleVM>
+
+<h1>User: @ViewBag.Email</h1>
+<h2><a asp-action="CreateRole">Create</a> a new role</h2>
+<h2><a asp-action="DeleteRole">Delete</a> role</h2>
+<table>
+    <thead>
+        <tr>
+            <td>Roles</td>
+            <td>Actions</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var role in Model)
+        {
+            <tr>
+                <td>@role.RoleName</td>
+                <td>
+                    <form asp-action="DeleteUserRole" method="post" asp-controller="UserRole">
+                        <input type="hidden" name="email" value="@ViewBag.Email" />
+                        <input type="hidden" name="roleName" value="@role.RoleName" />
+                        @Html.AntiForgeryToken()
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

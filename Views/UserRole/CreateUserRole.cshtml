@@ -1,0 +1,11 @@
+﻿@model DeckMaster.ViewModels.UserRoleVM
+
+<form asp-action="CreateUserRole" method="post">
+    <select asp-for="Email" asp-items="ViewBag.Emails">
+        <option value="">-- Please Select --</option>
+    </select>
+    <select asp-for="RoleName" asp-items="ViewBag.Roles">
+        <option value="">-- Please Select --</option>
+    </select>
+    <button type="submit">Create</button>
+</form>
